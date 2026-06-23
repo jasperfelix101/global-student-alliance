@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Band Calculator — Study Abroad Tool | GSA</title>
+<meta name="description" content="Calculate your overall IELTS band and check it against university and visa requirements worldwide, including per-section minimums. Free tool from Global Student Alliance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.calc{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start}
+.bands{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;box-shadow:var(--shadow-sm)}
+.band{margin-bottom:24px}.band:last-child{margin-bottom:0}
+.band .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.band .lab .nm{font-weight:700;font-size:16px}
+.band .lab .v{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--cobalt);min-width:48px;text-align:right}
+.band input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--cobalt) var(--p,60%),var(--line-strong) var(--p,60%));outline:none;cursor:pointer}
+.band input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--cobalt);box-shadow:var(--shadow-md);cursor:pointer;transition:transform .15s}
+.band input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+.band input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--cobalt);box-shadow:var(--shadow-md);cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-faint);margin-top:7px}
+.overall{background:var(--ink);color:#fff;border-radius:var(--r);padding:30px;text-align:center;position:sticky;top:96px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.overall::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% -20%,rgba(42,75,242,.55),transparent 55%),radial-gradient(circle at 10% 130%,rgba(255,122,26,.3),transparent 50%)}
+.overall>*{position:relative;z-index:2}
+.overall .k{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron)}
+.dial{width:150px;height:150px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(var(--saffron) var(--deg,250deg),rgba(255,255,255,.14) 0);position:relative}
+.dial::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--ink)}
+.dial .num{position:relative;z-index:2;font-family:'Fraunces',serif;font-size:52px;font-weight:600;line-height:1}
+.overall .sub{font-size:13px;color:rgba(255,255,255,.65);margin-top:6px}
+.overall .tally{display:flex;justify-content:center;gap:18px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.tally .t .n{font-family:'Fraunces',serif;font-size:24px;font-weight:600}
+.tally .t.ok .n{color:#41d6a3}.tally .t.no .n{color:#ff9a6b}
+.tally .t .l{font-size:10px;color:rgba(255,255,255,.6);font-family:'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.bench{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.brow{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:var(--shadow-sm);transition:.2s}
+.brow.ok{border-left:4px solid var(--good)}.brow.no{border-left:4px solid #e0a23a}
+.brow .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px}
+.brow.ok .ic{background:#dff5ec;color:var(--good)}.brow.no .ic{background:#fcefda;color:#c4800f}
+.brow .mn{font-weight:700;font-size:15px}
+.brow .rq{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-faint);margin-top:2px}
+.brow .st{margin-left:auto;text-align:right;font-size:12.5px;font-weight:600;max-width:42%}
+.brow.ok .st{color:var(--good)}.brow.no .st{color:#bb7d10}
+.section-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:24px 0 4px}
+@media(max-width:920px){.calc{grid-template-columns:1fr}.overall{position:static}}
+</style>
+<link rel="icon" href="../assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"></head><body>
+
+<header class="nav solid" id="nav"><div class="wrap nav-in">
+<a href="../index.html" class="logo"><span class="mark"><img src="../assets/gsa-mark.png" alt="Global Student Alliance"></span><span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span></a>
+<nav class="nav-links"><a href="../countries/index.html">Destinations</a><a href="../index.html#scholarships">Scholarships</a><a href="../index.html#process">How it works</a><a href="../index.html#tools">Tools</a><a href="../resources/index.html">Resources</a><a href="../blog/index.html">Guides</a></nav>
+<div class="nav-cta"><a href="../countries/index.html" class="btn btn-ghost">Explore 18 countries</a><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener" class="btn btn-primary">Book free counselling <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div></div></header>
+
+<section class="phero"><div class="wrap">
+<div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html#tools">Tools</a><span class="sep">›</span><span>IELTS calculator</span></div>
+<div class="shead reveal" style="max-width:760px"><span class="eyebrow">Free tool</span>
+<h1 style="font-size:clamp(32px,5vw,52px);font-weight:600;margin:14px 0">What does your<br>IELTS band unlock?</h1>
+<p class="lead">It's not just your overall score — universities and visas check each section too. Set your four bands and see exactly which thresholds you clear, and where you fall short.</p></div>
+</div></section>
+
+<section class="section tight" style="padding-top:8px"><div class="wrap">
+<div class="calc">
+  <div>
+    <div class="bands reveal">
+      <div class="band" data-k="L"><div class="lab"><span class="nm">Listening</span><span class="v" id="vL">6.5</span></div><input type="range" min="0" max="9" step="0.5" value="6.5" id="L"><div class="scale"><span>0</span><span>4.5</span><span>9.0</span></div></div>
+      <div class="band" data-k="R"><div class="lab"><span class="nm">Reading</span><span class="v" id="vR">6.5</span></div><input type="range" min="0" max="9" step="0.5" value="6.5" id="R"><div class="scale"><span>0</span><span>4.5</span><span>9.0</span></div></div>
+      <div class="band" data-k="W"><div class="lab"><span class="nm">Writing</span><span class="v" id="vW">6.0</span></div><input type="range" min="0" max="9" step="0.5" value="6.0" id="W"><div class="scale"><span>0</span><span>4.5</span><span>9.0</span></div></div>
+      <div class="band" data-k="S"><div class="lab"><span class="nm">Speaking</span><span class="v" id="vS">6.0</span></div><input type="range" min="0" max="9" step="0.5" value="6.0" id="S"><div class="scale"><span>0</span><span>4.5</span><span>9.0</span></div></div>
+    </div>
+    <div class="section-tag">Where you stand</div>
+    <div class="bench reveal" data-d="1" id="bench"></div>
+  </div>
+  <div class="overall reveal" data-d="1">
+    <div class="k">Your overall band</div>
+    <div class="dial"><span class="num" id="overall">6.5</span></div>
+    <div class="sub" id="osub">Average of four bands, rounded to the nearest 0.5</div>
+    <div class="tally"><div class="t ok"><div class="n" id="okN">0</div><div class="l">You clear</div></div><div class="t no"><div class="n" id="noN">0</div><div class="l">Just short</div></div></div>
+  </div>
+</div>
+</div></section>
+
+<section class="section tight"><div class="wrap reveal"><div class="cta"><div class="cta-in">
+<div><h2>Not quite at your target band?</h2><p>Most students gain 0.5–1.0 band with focused prep on their weakest section. We'll build you a realistic test + application timeline.</p></div>
+<div class="acts"><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener" class="btn btn-primary">Book free counselling <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="../blog/ielts-requirements-2025.html" class="btn btn-ghost">Read the IELTS guide</a><span class="micro">No cost · no obligation</span></div>
+</div></div></div></section>
+
+<footer class="footer"><div class="wrap"><div class="foot-top">
+<div><a href="../index.html" class="logo"><span class="mark"><img src="../assets/gsa-mark.png" alt="Global Student Alliance"></span><span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span></a>
+<p class="bio">We help Indian students reach the world's best universities — with scholarships, visas, and a real human guiding every gate. Free counselling, always.</p></div>
+<div><h5>Explore</h5><ul><li><a href="../countries/index.html">Destinations</a></li><li><a href="../index.html#scholarships">Scholarships</a></li><li><a href="../index.html#process">How it works</a></li><li><a href="../resources/index.html">Resources</a></li><li><a href="../blog/index.html">Guides</a></li></ul></div>
+<div><h5>Tools</h5><ul><li><a href="compare.html">Compare countries</a></li><li><a href="scholarships.html">Scholarship finder</a></li><li><a href="ielts.html">IELTS calculator</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Free counselling</a></li></ul></div>
+<div><h5>Company</h5><ul><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">About us</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Partner universities</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Contact</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Careers</a></li></ul></div>
+</div><div class="foot-bot"><span>© 2025 Global Student Alliance. All rights reserved.</span><span class="mono">DEL → WORLD · GSA · BOARDING NOW</span></div></div></footer>
+
+<script>
+const BENCH=[
+ {n:"Oxford / Cambridge / Imperial",o:7.0,e:7.0},
+ {n:"UK Russell Group (Top 24)",o:6.5,e:6.0},
+ {n:"UK mid-ranking universities",o:6.0,e:5.5},
+ {n:"Canada — SDS (fast-track permit)",o:6.0,e:6.0,note:"each band must be 6.0"},
+ {n:"Canada — U of T / UBC / McGill",o:6.5,e:6.0},
+ {n:"Australia — Group of Eight (top)",o:7.0,e:6.5},
+ {n:"Australia — other Go8 programs",o:6.5,e:6.0},
+ {n:"Germany — TU Munich / LMU",o:6.5,e:6.0},
+ {n:"Germany — most public universities",o:6.0,e:5.5},
+ {n:"Italy — PoliMi / Bologna",o:6.0,e:5.5},
+ {n:"Netherlands — Delft / Amsterdam",o:6.5,e:6.0},
+ {n:"Ireland — Trinity / UCD",o:6.5,e:6.0},
+ {n:"Medicine / Nursing / Law",o:7.0,e:7.0},
+];
+const ids=['L','R','W','S'], names={L:'Listening',R:'Reading',W:'Writing',S:'Speaking'};
+function get(k){return parseFloat(document.getElementById(k).value);}
+function fix(x){return x.toFixed(1);}
+function update(){
+  let bands={};
+  ids.forEach(k=>{
+    const v=get(k); bands[k]=v;
+    document.getElementById('v'+k).textContent=fix(v);
+    const inp=document.getElementById(k); inp.style.setProperty('--p',(v/9*100)+'%');
+  });
+  const vals=ids.map(k=>bands[k]);
+  const avg=vals.reduce((a,b)=>a+b,0)/4;
+  const overall=Math.round(avg*2)/2;
+  const lowest=Math.min(...vals);
+  document.getElementById('overall').textContent=fix(overall);
+  document.querySelector('.dial').style.setProperty('--deg',(overall/9*360)+'deg');
+  document.getElementById('osub').textContent=`Average ${avg.toFixed(2)} → rounded to ${fix(overall)}`;
+  let ok=0,no=0;
+  const rows=BENCH.map(b=>{
+    const passO=overall>=b.o, passE=lowest>=b.e, pass=passO&&passE;
+    let st;
+    if(pass){ ok++; st='You qualify'; }
+    else{
+      no++;
+      if(!passO && !passE){ st=`Overall ${fix(overall)} < ${fix(b.o)} & a band below ${fix(b.e)}`; }
+      else if(!passO){ st=`Overall ${fix(overall)} < ${fix(b.o)} needed`; }
+      else { // band fail
+        const weak=ids.filter(k=>bands[k]<b.e).map(k=>names[k]+' '+fix(bands[k]));
+        st=`${weak.join(', ')} below ${fix(b.e)} each`;
+      }
+    }
+    return `<div class="brow ${pass?'ok':'no'}"><span class="ic">${pass?'✓':'!'}</span>
+      <div><div class="mn">${b.n}</div><div class="rq">Needs ${fix(b.o)} overall · ${fix(b.e)} each band${b.note?' · '+b.note:''}</div></div>
+      <div class="st">${st}</div></div>`;
+  }).join('');
+  document.getElementById('bench').innerHTML=rows;
+  document.getElementById('okN').textContent=ok;
+  document.getElementById('noN').textContent=no;
+}
+ids.forEach(k=>document.getElementById(k).addEventListener('input',update));
+update();
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('burger').onclick=()=>location.href='../countries/index.html';
+</script>
+</body></html>

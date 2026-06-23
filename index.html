@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Global Student Alliance — Your World Begins Here</title>
+<meta name="description" content="Global Student Alliance helps Indian students study abroad in 18 countries — scholarships, visas, SOPs and free counselling. Your world begins here." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GLOBAL STUDENT ALLIANCE — "DEPARTURES" design system
+   Cobalt + Saffron on soft white. Fraunces / Jakarta / Space Mono.
+   ============================================================ */
+:root{
+  --paper:#F7F8FB;          /* soft white ground */
+  --paper-2:#EEF2FB;        /* sky wash */
+  --card:#FFFFFF;
+  --ink:#0C1733;            /* deep ink-navy text */
+  --ink-soft:#46506B;       /* secondary text */
+  --ink-faint:#7C879E;      /* captions */
+  --cobalt:#2A4BF2;         /* primary accent */
+  --cobalt-deep:#1B2E9E;
+  --cobalt-tint:#E4EAFF;
+  --saffron:#FF7A1A;        /* warm secondary */
+  --saffron-soft:#FFE7D4;
+  --line:#E2E7F2;           /* hairlines */
+  --line-strong:#CDD6EA;
+  --good:#15B886;
+  --shadow-sm:0 1px 2px rgba(12,23,51,.05), 0 2px 8px rgba(12,23,51,.04);
+  --shadow-md:0 10px 30px -12px rgba(12,23,51,.18), 0 4px 12px rgba(12,23,51,.06);
+  --shadow-lg:0 30px 70px -24px rgba(27,46,158,.30), 0 12px 30px -16px rgba(12,23,51,.18);
+  --r:18px;
+  --r-lg:28px;
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.05;letter-spacing:-.01em;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:'Space Mono',monospace}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{
+  font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cobalt);display:inline-flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--saffron);display:inline-block}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;
+  padding:14px 24px;border-radius:999px;cursor:pointer;border:1.5px solid transparent;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--cobalt);color:#fff;box-shadow:0 10px 24px -10px rgba(42,75,242,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(42,75,242,.8)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--cobalt);color:var(--cobalt);box-shadow:var(--shadow-sm)}
+.btn svg{width:17px;height:17px}
+
+/* ---------- NAVBAR ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  transition:background .3s, box-shadow .3s, border-color .3s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(247,248,251,.82);backdrop-filter:blur(16px);border-color:var(--line);box-shadow:0 1px 0 rgba(12,23,51,.03)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.logo .mark{
+  width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.logo .mark svg,.logo .mark img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
+.logo .mark::after{content:none}
+.logo small{display:block;font-family:'Space Mono',monospace;font-weight:400;font-size:9.5px;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase}
+.logo .txt{display:flex;flex-direction:column;line-height:1.1}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-size:14.5px;font-weight:600;color:var(--ink-soft);position:relative;padding:4px 0;transition:color .2s;white-space:nowrap}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--saffron);transition:width .3s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:140px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.hero-bg .b1{width:520px;height:520px;background:radial-gradient(circle,#cdd9ff,transparent 70%);top:-160px;right:-120px}
+.hero-bg .b2{width:420px;height:420px;background:radial-gradient(circle,#ffe0c8,transparent 70%);bottom:-160px;left:-100px;opacity:.45}
+.hero-bg .grid-lines{position:absolute;inset:0;background-image:radial-gradient(var(--line-strong) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 35%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 35%,#000 30%,transparent 75%);opacity:.5}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);font-weight:600;letter-spacing:-.025em}
+.hero h1 .word{display:inline-block}
+.hero h1 .accent{position:relative;color:var(--cobalt);font-style:italic;font-weight:500}
+.hero h1 .accent svg{position:absolute;left:-2%;bottom:-14px;width:104%;height:18px;overflow:visible}
+.hero h1 .accent path{stroke:var(--saffron);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s var(--ease) 1.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero p.lead{font-size:clamp(16px,1.6vw,18.5px);color:var(--ink-soft);max-width:33em;margin:26px 0 32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-cta .note{font-size:13px;color:var(--ink-faint);display:flex;align-items:center;gap:7px}
+.hero-cta .note b{color:var(--ink);font-weight:700}
+.trust-avatars{display:flex;align-items:center;gap:14px;margin-top:34px}
+.avs{display:flex}
+.avs span{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--paper);margin-left:-12px;background-size:cover;background-position:center;box-shadow:var(--shadow-sm);display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.avs span:first-child{margin-left:0}
+.trust-avatars .t{font-size:13px;color:var(--ink-soft);line-height:1.35}
+.trust-avatars .t b{color:var(--ink)}
+.stars{color:var(--saffron);letter-spacing:1px;font-size:13px}
+
+/* boarding pass card (signature) */
+.pass-stage{position:relative;perspective:1400px}
+.pass{
+  position:relative;background:var(--card);border-radius:22px;box-shadow:var(--shadow-lg);
+  overflow:hidden;transform:rotate(2.2deg);transition:transform .5s var(--ease);
+  border:1px solid var(--line);
+}
+.pass:hover{transform:rotate(0deg) translateY(-4px)}
+.pass-top{position:relative;height:182px;overflow:hidden;background:linear-gradient(135deg,#16225a,#2a4bf2)}
+.pass-top img{width:100%;height:100%;object-fit:cover;opacity:.78;mix-blend-mode:luminosity}
+.pass-top .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,51,.1),rgba(12,23,51,.55))}
+.pass-top .route{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;color:#fff;z-index:2}
+.route .city{text-align:center}
+.route .code{font-family:'Fraunces',serif;font-size:42px;font-weight:600;line-height:1}
+.route .sub{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;opacity:.85;margin-top:4px}
+.route .plane{position:relative;width:84px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 12px);opacity:.9}
+.route .plane svg{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--saffron)}
+.pass-perf{height:0;border-top:2px dashed var(--line-strong);position:relative;margin:0 12px}
+.pass-perf::before,.pass-perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--paper)}
+.pass-perf::before{left:-24px}.pass-perf::after{right:-24px}
+.pass-body{padding:20px 22px 22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 10px}
+.pass-cell .k{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase}
+.pass-cell .v{font-weight:700;font-size:15px;margin-top:3px;color:var(--ink)}
+.pass-cell.full{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between}
+.barcode{height:36px;display:flex;gap:2px;align-items:stretch}
+.barcode i{width:2px;background:var(--ink);display:block}
+.pass-stamp{
+  position:absolute;right:-14px;top:120px;z-index:5;width:96px;height:96px;border-radius:50%;
+  border:2.5px solid var(--saffron);color:var(--saffron);display:grid;place-items:center;text-align:center;
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;line-height:1.3;transform:rotate(-14deg);
+  background:rgba(255,122,26,.07);text-transform:uppercase;font-weight:700;backdrop-filter:blur(2px);
+}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- DEPARTURES BOARD (stats) ---------- */
+.board{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -20%,rgba(42,75,242,.45),transparent 55%),radial-gradient(circle at 5% 120%,rgba(255,122,26,.25),transparent 55%)}
+.board-in{position:relative;z-index:2;padding:26px 0}
+.ticker{display:flex;gap:40px;align-items:center;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;color:rgba(255,255,255,.55);text-transform:uppercase;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12);overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .row{display:flex;gap:40px;animation:marq 30s linear infinite}
+.ticker .row span b{color:var(--saffron)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:30px}
+.stat .num{font-family:'Fraunces',serif;font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.stat .num .u{color:var(--saffron)}
+.stat .lab{font-size:13.5px;color:rgba(255,255,255,.62);margin-top:8px;line-height:1.4}
+
+/* ---------- SECTION SHELL ---------- */
+.section{padding:96px 0;position:relative}
+.section.alt{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+.section.tight{padding:72px 0}
+.shead{max-width:660px;margin-bottom:46px}
+.shead.center{margin-left:auto;margin-right:auto;text-align:center}
+.shead h2{font-size:clamp(30px,4vw,46px);margin:16px 0 14px;font-weight:600}
+.shead p{color:var(--ink-soft);font-size:17px}
+
+/* ---------- DESTINATIONS ---------- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.chip{
+  font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 16px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink-soft);cursor:pointer;
+  transition:.25s var(--ease);
+}
+.chip:hover{border-color:var(--cobalt);color:var(--cobalt);transform:translateY(-1px)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dest{
+  position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
+  display:flex;flex-direction:column;min-height:300px;
+}
+.dest:hover{transform:translateY(-7px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.dest .ph{position:relative;height:166px;overflow:hidden;background:linear-gradient(135deg,var(--g1,#2a4bf2),var(--g2,#16225a))}
+.dest .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .5s;opacity:.92}
+.dest:hover .ph img{transform:scale(1.09)}
+.dest .ph .flag{position:absolute;top:12px;left:12px;font-size:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3}
+.dest .ph .code{position:absolute;top:14px;right:14px;z-index:3;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.1em;color:#fff;background:rgba(12,23,51,.42);backdrop-filter:blur(6px);padding:5px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.18)}
+.dest .ph .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,23,51,.5))}
+.dest .body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dest .name{font-family:'Fraunces',serif;font-size:21px;font-weight:600}
+.dest .best{font-size:13px;color:var(--ink-soft);line-height:1.4;flex:1}
+.dest .meta{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.dest .cost{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;color:var(--ink)}
+.dest .cost small{display:block;font-weight:400;font-size:9.5px;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase}
+.dest .go{width:32px;height:32px;border-radius:50%;background:var(--cobalt-tint);color:var(--cobalt);display:grid;place-items:center;transition:.3s var(--ease)}
+.dest:hover .go{background:var(--cobalt);color:#fff;transform:rotate(-45deg)}
+.dest .go svg{width:16px;height:16px}
+
+/* ---------- DSU SPOTLIGHT ---------- */
+.spot{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--ink);color:#fff;display:grid;grid-template-columns:1.05fr 1fr;min-height:430px;box-shadow:var(--shadow-lg)}
+.spot .pic{position:relative;overflow:hidden}
+.spot .pic img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.spot .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,var(--ink));}
+.spot .pic .tag{position:absolute;left:22px;top:22px;z-index:3;background:var(--saffron);color:#13110a;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:8px}
+.spot .txt{padding:48px 50px 48px 12px;display:flex;flex-direction:column;justify-content:center}
+.spot .txt .eyebrow{color:var(--saffron)}
+.spot .txt .eyebrow::before{background:var(--saffron)}
+.spot h3{font-size:clamp(28px,3.6vw,42px);font-weight:600;margin:16px 0 14px;color:#fff}
+.spot p{color:rgba(255,255,255,.72);font-size:16px;max-width:34em}
+.spot .nums{display:flex;gap:34px;margin:26px 0 28px}
+.spot .nums .n{font-family:'Fraunces',serif;font-size:34px;font-weight:600;line-height:1;color:var(--saffron)}
+.spot .nums .l{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:6px;max-width:14ch}
+.spot .btn-primary{background:var(--saffron);color:#13110a;box-shadow:0 10px 24px -10px rgba(255,122,26,.8)}
+.spot .btn-primary:hover{box-shadow:0 16px 34px -10px rgba(255,122,26,.9)}
+
+/* ---------- PROCESS / FLIGHT PATH ---------- */
+.flow{position:relative}
+.flow-line{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);z-index:0}
+.flow-line svg{height:100%;width:40px;position:absolute;left:-19px;top:0}
+.flow-line path{stroke:var(--line-strong);stroke-width:2;stroke-dasharray:7 8;fill:none}
+.flow-line .prog{stroke:var(--saffron);stroke-linecap:round}
+.steps{position:relative;z-index:2;display:flex;flex-direction:column;gap:30px}
+.step{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:10px}
+.step .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;box-shadow:var(--shadow-sm);transition:.4s var(--ease)}
+.step .card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.step .card h4{font-size:21px;margin-bottom:8px;font-weight:600}
+.step .card p{font-size:14.5px;color:var(--ink-soft)}
+.step:nth-child(even) .card{grid-column:3}
+.step:nth-child(odd) .card{grid-column:1;text-align:right}
+.step:nth-child(odd) .card .tagrow{justify-content:flex-end}
+.tagrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.minitag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--cobalt-tint);color:var(--cobalt);padding:4px 9px;border-radius:6px;font-weight:700}
+.node{grid-column:2;justify-self:center;width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid var(--line-strong);display:grid;place-items:center;font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--cobalt);box-shadow:var(--shadow-sm);position:relative;z-index:3;transition:.4s var(--ease)}
+.step.lit .node{background:var(--cobalt);color:#fff;border-color:var(--cobalt);transform:scale(1.08)}
+
+/* ---------- SCHOLARSHIP STAMPS ---------- */
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stamp{
+  position:relative;background:var(--card);border:1.5px dashed var(--line-strong);border-radius:14px;padding:22px 20px 20px;
+  transition:.4s var(--ease);overflow:hidden;
+}
+.stamp::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:9px;pointer-events:none;opacity:.5}
+.stamp:hover{transform:translateY(-5px) rotate(-1deg);border-color:var(--saffron);box-shadow:var(--shadow-md)}
+.stamp .seal{width:40px;height:40px;border-radius:50%;border:2px solid var(--cobalt);color:var(--cobalt);display:grid;place-items:center;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;margin-bottom:14px;transition:.3s}
+.stamp:hover .seal{border-color:var(--saffron);color:var(--saffron);transform:rotate(8deg)}
+.stamp h4{font-size:18px;font-weight:600;margin-bottom:5px}
+.stamp .where{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.stamp .amt{font-size:14px;color:var(--ink-soft);line-height:1.45}
+.stamp .amt b{color:var(--ink)}
+
+/* ---------- TOOLS ---------- */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool{position:relative;border-radius:var(--r);padding:30px 28px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:.4s var(--ease);min-height:230px;display:flex;flex-direction:column}
+.tool:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.tool .ic{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cobalt),var(--cobalt-deep));color:#fff;margin-bottom:18px;box-shadow:0 10px 20px -10px rgba(42,75,242,.8)}
+.tool .ic svg{width:24px;height:24px}
+.tool h4{font-size:21px;font-weight:600;margin-bottom:8px}
+.tool p{font-size:14.5px;color:var(--ink-soft);flex:1}
+.tool .link{margin-top:16px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);display:inline-flex;align-items:center;gap:7px;transition:gap .3s}
+.tool:hover .link{gap:12px}
+
+/* ---------- ARTICLES ---------- */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:.4s var(--ease);cursor:pointer;display:flex;flex-direction:column}
+.post:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.post .ph{height:184px;overflow:hidden;position:relative;background:linear-gradient(135deg,#2a4bf2,#16225a)}
+.post .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.post:hover .ph img{transform:scale(1.07)}
+.post .cat{position:absolute;left:14px;top:14px;z-index:2;background:#fff;color:var(--cobalt);font-family:'Space Mono',monospace;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:7px;box-shadow:var(--shadow-sm)}
+.post .body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.post .body h4{font-size:20px;font-weight:600;line-height:1.18;margin-bottom:10px}
+.post .body p{font-size:14px;color:var(--ink-soft);flex:1}
+.post .read{margin-top:16px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(125deg,var(--cobalt-deep),var(--cobalt));color:#fff;padding:64px 56px;box-shadow:var(--shadow-lg)}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(255,122,26,.35),transparent 45%),radial-gradient(circle at 5% 100%,rgba(255,255,255,.12),transparent 40%)}
+.cta::after{content:"";position:absolute;right:-40px;top:-40px;width:280px;height:280px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.25)}
+.cta-in{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(30px,4vw,48px);font-weight:600;color:#fff;margin-bottom:14px}
+.cta p{color:rgba(255,255,255,.82);font-size:17px;max-width:34em}
+.cta .acts{display:flex;flex-direction:column;gap:12px}
+.cta .btn-primary{background:#fff;color:var(--cobalt-deep)}
+.cta .btn-primary:hover{background:var(--saffron);color:#13110a}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff;border-color:#fff}
+.cta .micro{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:6px}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--ink);color:rgba(255,255,255,.62);padding:64px 0 32px}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer .logo{color:#fff;margin-bottom:14px}
+.footer .logo small{color:rgba(255,255,255,.5)}
+.footer .bio{font-size:14px;max-width:30em;line-height:1.6}
+.footer h5{color:#fff;font-family:'Plus Jakarta Sans';font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer ul a{font-size:14px;transition:color .2s}
+.footer ul a:hover{color:var(--saffron)}
+.foot-bot{display:flex;align-items:center;justify-content:space-between;padding-top:24px;font-size:13px;flex-wrap:wrap;gap:12px}
+.foot-bot .mono{font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.4)}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}
+.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}
+.reveal[data-d="4"]{transition-delay:.32s}
+
+/* ---------- RESPONSIVE ---------- */
+.nav .wrap{max-width:1280px}
+.nav-cta .btn-ghost{display:none}
+@media(max-width:1300px){
+  .nav-cta .btn-ghost{display:none}
+}
+@media(max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .stamps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:920px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .burger{display:flex}
+  .hero-in{grid-template-columns:1fr;gap:48px}
+  .pass-stage{max-width:420px;margin:0 auto}
+  .stats{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .spot{grid-template-columns:1fr}
+  .spot .pic::after{background:linear-gradient(180deg,transparent 40%,var(--ink))}
+  .spot .pic img{min-height:240px}
+  .spot .txt{padding:36px 32px}
+  .tools,.posts{grid-template-columns:1fr;}
+  .cta-in{grid-template-columns:1fr;gap:28px}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .step{grid-template-columns:48px 1fr;gap:16px}
+  .step:nth-child(odd) .card,.step:nth-child(even) .card{grid-column:2;text-align:left}
+  .step:nth-child(odd) .card .tagrow{justify-content:flex-start}
+  .node{grid-column:1;width:48px;height:48px;font-size:19px}
+  .flow-line{left:24px}
+  .flow-line svg{left:-19px}
+  .posts,.tools{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .nav-cta .btn-primary{display:none}
+}
+@media(max-width:520px){
+  .wrap{padding:0 18px}
+  .grid{grid-template-columns:1fr}
+  .stamps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .cta{padding:44px 26px}
+  .section{padding:72px 0}
+  .foot-top{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .accent path{stroke-dashoffset:0}
+}
+</style>
+<link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">
+      <span class="mark" aria-hidden="true">
+        <img src="assets/gsa-mark.png" alt="Global Student Alliance">
+      </span>
+      <span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#destinations">Destinations</a>
+      <a href="#scholarships">Scholarships</a>
+      <a href="#process">How it works</a>
+      <a href="#tools">Tools</a>
+      <a href="resources/index.html">Resources</a>
+      <a href="#guides">Guides</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#destinations" class="btn btn-ghost">Explore 18 countries</a>
+      <a href="#schedule" class="btn btn-primary">Book free counselling
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="grid-lines"></div>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Study abroad · 2025 intakes open</span>
+      <h1 class="reveal" data-d="1">
+        Your <span class="accent">world<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M3 12 C 70 4, 150 4, 220 9 S 290 13, 297 7"/></svg></span><br>
+        begins here.
+      </h1>
+      <p class="lead reveal" data-d="2">
+        From Bologna to Toronto, we get Indian students into the world's best universities —
+        with scholarships that can drop tuition to zero, visa files that don't get refused,
+        and a real human guiding every step.
+      </p>
+      <div class="hero-cta reveal" data-d="3">
+        <a href="#schedule" class="btn btn-primary">Start with a free session
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#destinations" class="btn btn-ghost">See destinations</a>
+        <span class="note"><b>30 min</b> · no cost · no pressure</span>
+      </div>
+      <div class="trust-avatars reveal" data-d="4">
+        <div class="avs" aria-hidden="true">
+          <span style="background:linear-gradient(135deg,#2a4bf2,#16225a)">VK</span>
+          <span style="background:linear-gradient(135deg,#FF7A1A,#c4490a)">RM</span>
+          <span style="background:linear-gradient(135deg,#15B886,#0a7a59)">AJ</span>
+          <span style="background:linear-gradient(135deg,#7b2ff2,#3d1480)">CK</span>
+        </div>
+        <div class="t">
+          <span class="stars">★★★★★</span><br>
+          <b>15,000+ students</b> placed across 25 countries
+        </div>
+      </div>
+    </div>
+
+    <!-- signature: boarding pass -->
+    <div class="pass-stage reveal" data-d="2">
+      <div class="pass float">
+        <div class="pass-top">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=70" alt="University campus" onerror="this.style.display='none'">
+          <div class="ov"></div>
+          <div class="route">
+            <div class="city"><div class="code">DEL</div><div class="sub">New Delhi</div></div>
+            <div class="plane"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12l20-8-6 8 6 8-20-8 8 0z"/></svg></div>
+            <div class="city"><div class="code">WLD</div><div class="sub">The World</div></div>
+          </div>
+        </div>
+        <div class="pass-perf"></div>
+        <div class="pass-body">
+          <div class="pass-cell"><div class="k">Passenger</div><div class="v">You</div></div>
+          <div class="pass-cell"><div class="k">Programme</div><div class="v">MSc / MBBS</div></div>
+          <div class="pass-cell"><div class="k">Intake</div><div class="v">Oct 2025</div></div>
+          <div class="pass-cell"><div class="k">Scholarship</div><div class="v">DSU · Full</div></div>
+          <div class="pass-cell"><div class="k">Gate</div><div class="v">Counselling</div></div>
+          <div class="pass-cell"><div class="k">Status</div><div class="v" style="color:var(--good)">Boarding</div></div>
+          <div class="pass-cell full">
+            <span class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--ink-faint)">GSA · BOARDING PASS</span>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="pass-stamp" aria-hidden="true">Free<br>counselling<br>★ included ★</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPARTURES BOARD ============ -->
+<section class="board">
+  <div class="wrap board-in">
+    <div class="ticker" aria-hidden="true">
+      <div class="row">
+        <span>NOW BOARDING · <b>ITALY</b> · DSU FULL FUNDING</span>
+        <span>GATE 02 · <b>GERMANY</b> · €0 TUITION</span>
+        <span>GATE 03 · <b>CANADA</b> · PR PATHWAY</span>
+        <span>GATE 04 · <b>UK</b> · GRADUATE ROUTE</span>
+        <span>GATE 05 · <b>AUSTRALIA</b> · 6-YR STAY BACK</span>
+        <span>NOW BOARDING · <b>ITALY</b> · DSU FULL FUNDING</span>
+        <span>GATE 02 · <b>GERMANY</b> · €0 TUITION</span>
+        <span>GATE 03 · <b>CANADA</b> · PR PATHWAY</span>
+        <span>GATE 04 · <b>UK</b> · GRADUATE ROUTE</span>
+        <span>GATE 05 · <b>AUSTRALIA</b> · 6-YR STAY BACK</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-to="18"></div><div class="lab">Destination countries, deeply researched for Indian students</div></div>
+      <div class="stat reveal" data-d="1"><div class="num" data-to="15000"></div><div class="lab">SOPs reviewed &amp; refined by our admissions team</div></div>
+      <div class="stat reveal" data-d="2"><div class="num" data-to="94"><span class="u">%</span></div><div class="lab">Acceptance rate across recommended universities</div></div>
+      <div class="stat reveal" data-d="3"><div class="num" data-to="90"><span class="u">%</span></div><div class="lab">Cost cut for students who win the Italy DSU scholarship</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESTINATIONS ============ -->
+<section class="section" id="destinations">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">The departures board</span>
+      <h2>Eighteen countries.<br>One that's right for you.</h2>
+      <p>Real tuition, real living costs, real visa pathways — converted to rupees and pressure-tested for Indian applicants. Filter to your goal and start exploring.</p>
+    </div>
+
+    <div class="filters reveal" data-d="1" id="filters">
+      <button class="chip active" data-f="all">All 18</button>
+      <button class="chip" data-f="europe">Europe</button>
+      <button class="chip" data-f="cheap">Most affordable</button>
+      <button class="chip" data-f="pr">Best for PR</button>
+      <button class="chip" data-f="mbbs">MBBS</button>
+    </div>
+
+    <div class="grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- ============ DSU SPOTLIGHT ============ -->
+<section class="section tight alt">
+  <div class="wrap">
+    <div class="spot reveal">
+      <div class="pic">
+        <span class="tag">Hidden gem · 2025</span>
+        <img src="https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=1100&q=70" alt="Bologna, Italy" onerror="this.parentElement.style.background='linear-gradient(135deg,#2a4bf2,#16225a)'">
+      </div>
+      <div class="txt">
+        <span class="eyebrow">Italy · DSU scholarship</span>
+        <h3>Study in Italy. Tuition can be&nbsp;zero.</h3>
+        <p>The DSU isn't a contest you fight thousands of others for — it's income-based, and because it's measured against Italian standards, most Indian families qualify. Full tuition exemption, plus a living allowance.</p>
+        <div class="nums">
+          <div><div class="n">€0</div><div class="l">tuition with a DSU award</div></div>
+          <div><div class="n">€7.2K</div><div class="l">annual living stipend, top bracket</div></div>
+          <div><div class="n">9,000+</div><div class="l">Indian students already in Italy</div></div>
+        </div>
+        <a href="#schedule" class="btn btn-primary">Check if you qualify for DSU
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS / FLIGHT PATH ============ -->
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="shead center reveal">
+      <span class="eyebrow" style="justify-content:center">From dream to departure</span>
+      <h2>Four gates between you<br>and your boarding pass.</h2>
+      <p>No guesswork, no 40-tab spreadsheets. A clear path with a person beside you at every gate.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-line" aria-hidden="true">
+        <svg viewBox="0 0 40 1000" preserveAspectRatio="none"><path d="M20 0 V1000"/><path class="prog" id="flowProg" d="M20 0 V1000"/></svg>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="card">
+            <h4>Free counselling</h4>
+            <p>A 30-minute, no-pressure call. We map your scores, budget and goals to the destinations that actually fit — and rule out the ones that don't.</p>
+            <div class="tagrow"><span class="minitag">Profile review</span><span class="minitag">Shortlist</span></div>
+          </div>
+          <div class="node">1</div>
+        </div>
+        <div class="step reveal">
+          <div class="node">2</div>
+          <div class="card">
+            <h4>Apply &amp; get admitted</h4>
+            <p>University shortlist, applications, and an SOP that reads like you — not a robot. Our team has refined 15,000+ statements at a 94% acceptance rate.</p>
+            <div class="tagrow"><span class="minitag">SOP &amp; essays</span><span class="minitag">Applications</span></div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="card">
+            <h4>Scholarship &amp; visa</h4>
+            <p>DSU, DAAD, Chevening — we target the funding you can actually win, then build a visa file that answers the officer's questions before they ask.</p>
+            <div class="tagrow"><span class="minitag">Funding</span><span class="minitag">Visa file</span><span class="minitag">Loans</span></div>
+          </div>
+          <div class="node">3</div>
+        </div>
+        <div class="step reveal">
+          <div class="node">4</div>
+          <div class="card">
+            <h4>Fly &amp; settle in</h4>
+            <p>Residence permits, bank accounts, housing, community. We don't disappear at the airport — we help you land softly on the other side.</p>
+            <div class="tagrow"><span class="minitag">Pre-departure</span><span class="minitag">Arrival</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHOLARSHIPS ============ -->
+<section class="section alt" id="scholarships">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Funding that's real</span>
+      <h2>Scholarships worth chasing.</h2>
+      <p>Not a wishlist — the awards Indian students genuinely win, with the eligibility that matters. Collect the stamps that fit your profile.</p>
+    </div>
+    <div class="stamps">
+      <div class="stamp reveal"><div class="seal">IT</div><h4>DSU Scholarship</h4><div class="where">Italy · income-based</div><div class="amt"><b>Full tuition</b> + up to €7,200/yr stipend. Most Indian students qualify.</div></div>
+      <div class="stamp reveal" data-d="1"><div class="seal">UK</div><h4>Chevening</h4><div class="where">United Kingdom · full</div><div class="amt"><b>Tuition + living + flights.</b> For future leaders with 2+ yrs experience.</div></div>
+      <div class="stamp reveal" data-d="2"><div class="seal">DE</div><h4>DAAD</h4><div class="where">Germany · merit</div><div class="amt"><b>€850–1,200/mo</b> + tuition + insurance across hundreds of programs.</div></div>
+      <div class="stamp reveal" data-d="3"><div class="seal">EU</div><h4>Erasmus Mundus</h4><div class="where">Europe · joint masters</div><div class="amt">Up to <b>€75,600</b> studying across 2–3 European universities.</div></div>
+      <div class="stamp reveal"><div class="seal">US</div><h4>Fulbright-Nehru</h4><div class="where">USA · full</div><div class="amt"><b>Full funding</b> incl. ~$2,000/mo, tuition, flights and insurance.</div></div>
+      <div class="stamp reveal" data-d="1"><div class="seal">UK</div><h4>Gates Cambridge</h4><div class="where">Cambridge · full</div><div class="amt"><b>Tuition + £18,500/yr.</b> Only 80 scholars a year, worldwide.</div></div>
+      <div class="stamp reveal" data-d="2"><div class="seal">AU</div><h4>Australia Awards</h4><div class="where">Australia · full</div><div class="amt"><b>Tuition + AUD 30K+,</b> flights and insurance for development fields.</div></div>
+      <div class="stamp reveal" data-d="3"><div class="seal">IN</div><h4>Inlaks</h4><div class="where">USA / UK / Europe</div><div class="amt">Up to <b>$100,000</b> for exceptional young Indians under 30.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="section" id="tools">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Free tools</span>
+      <h2>Decide with data,<br>not gut feeling.</h2>
+      <p>Three calculators built from our country research — no signup, no paywall.</p>
+    </div>
+    <div class="tools">
+      <div class="tool reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h7M3 6h7M3 18h7M14 6l7 6-7 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Compare countries</h4>
+        <p>Put Germany next to Canada, or Italy next to Ireland — cost, PR pathway, work rights and language, side by side.</p>
+        <a href="tools/compare.html" class="link">Open compare tool →</a>
+      </div>
+      <div class="tool reveal" data-d="1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4-8 4-8-4 8-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 11v4c0 1.5 3.6 3 8 3s8-1.5 8-3v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h4>Scholarship finder</h4>
+        <p>Answer a few questions and see the awards you're actually eligible for — ranked by how realistic they are for your profile.</p>
+        <a href="tools/scholarships.html" class="link">Find my scholarships →</a>
+      </div>
+      <div class="tool reveal" data-d="2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3h14v18l-7-4-7 4V3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h4>IELTS calculator</h4>
+        <p>Check your band against real university and visa minimums — including the SDS rule that trips up so many Canada applicants.</p>
+        <a href="tools/ielts.html" class="link">Check my score →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDES ============ -->
+<section class="section alt" id="guides">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Guides &amp; insight</span>
+      <h2>Read before you apply.</h2>
+      <p>Long-form, honest guides from our research team — no fluff, real numbers.</p>
+    </div>
+    <div class="posts">
+      <a class="post reveal" href="blog/studying-in-italy-2025.html">
+        <div class="ph"><span class="cat">Country guide</span><img src="https://images.unsplash.com/photo-1531572753322-ad063cecc140?auto=format&fit=crop&w=800&q=70" alt="Italy" onerror="this.style.display='none'"></div>
+        <div class="body">
+          <h4>The complete guide to studying in Italy in 2025</h4>
+          <p>Universities, the visa process, and how the DSU scholarship can take your tuition to zero while paying you to study.</p>
+          <span class="read">12 min read · Country guides</span>
+        </div>
+      </a>
+      <a class="post reveal" data-d="1" href="blog/how-to-write-sop.html">
+        <div class="ph"><span class="cat">Application tips</span><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=70" alt="Writing an SOP" onerror="this.style.display='none'"></div>
+        <div class="body">
+          <h4>How to write an SOP that gets you admitted</h4>
+          <p>The 5-part structure behind a 94% acceptance rate — with the exact openings that make a committee lean in, not skim.</p>
+          <span class="read">15 min read · Application tips</span>
+        </div>
+      </a>
+      <a class="post reveal" data-d="2" href="blog/germany-vs-canada-2025.html">
+        <div class="ph"><span class="cat">Country guide</span><img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=800&q=70" alt="Germany vs Canada" onerror="this.style.display='none'"></div>
+        <div class="body">
+          <h4>Germany vs Canada: which should you choose?</h4>
+          <p>Free tuition and a European career, or a clear English-speaking PR pathway? An honest, factor-by-factor breakdown.</p>
+          <span class="read">14 min read · Country guides</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" id="schedule">
+  <div class="wrap">
+    <div class="shead reveal" style="text-align:center;margin:0 auto 30px;max-width:680px">
+      <span class="eyebrow" style="justify-content:center">Book your free session</span>
+      <h2>Schedule a 30-minute counselling call</h2>
+      <p>Pick a time that works for you — no cost, no obligation. You'll speak with a real counsellor who maps your profile to the right destinations and funding.</p>
+    </div>
+    <div class="reveal" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-md);overflow:hidden">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/globalstudentalliance/30min?hide_gdpr_banner=1&background_color=ffffff&primary_color=2a4bf2&text_color=0c1733" style="min-width:320px;height:720px"></div>
+    </div>
+  </div>
+</section>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<section class="section tight" id="book">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div class="cta-in">
+        <div>
+          <h2>Let's plan your departure.</h2>
+          <p>One free, 30-minute session with a real counsellor. We'll look at your profile, name your best-fit destinations, and tell you honestly what it takes to get there.</p>
+        </div>
+        <div class="acts">
+          <a href="#schedule" class="btn btn-primary">Book free counselling
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#destinations" class="btn btn-ghost">Keep exploring countries</a>
+          <span class="micro">No cost · no obligation · response within 48h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="logo">
+          <span class="mark" aria-hidden="true"><img src="assets/gsa-mark.png" alt="Global Student Alliance"></span>
+          <span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span>
+        </a>
+        <p class="bio">We help Indian students reach the world's best universities — with scholarships, visas, and a real human guiding every gate. Free counselling, always.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#scholarships">Scholarships</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="resources/index.html">Resources</a></li>
+          <li><a href="#guides">Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Tools</h5>
+        <ul>
+          <li><a href="tools/compare.html">Compare countries</a></li>
+          <li><a href="tools/scholarships.html">Scholarship finder</a></li>
+          <li><a href="tools/ielts.html">IELTS calculator</a></li>
+          <li><a href="#schedule">Free counselling</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#schedule">About us</a></li>
+          <li><a href="#schedule">Partner universities</a></li>
+          <li><a href="#schedule">Contact</a></li>
+          <li><a href="#schedule">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2025 Global Student Alliance. All rights reserved.</span>
+      <span class="mono">DEL → WORLD · GSA · BOARDING NOW</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- country data ---------- */
+const COUNTRIES = [
+  {n:"United Kingdom",c:"GB",fl:"🇬🇧",best:"Research, Law, Finance & Medicine",cost:"₹25–55L",tags:["europe","pr"],g1:"#3a4cc9",g2:"#1a2a8a",img:"photo-1513635269975-59663e0ac1ad"},
+  {n:"Germany",c:"DE",fl:"🇩🇪",best:"Engineering & STEM — free tuition",cost:"₹8–15L",tags:["europe","cheap","pr"],g1:"#d4a017",g2:"#8a6810",img:"photo-1467269204594-9661b134dd2b"},
+  {n:"Italy",c:"IT",fl:"🇮🇹",best:"Design, Engineering + DSU scholarship",cost:"₹2–14L",tags:["europe","cheap"],g1:"#15B886",g2:"#0a7a59",img:"photo-1531572753322-ad063cecc140"},
+  {n:"Canada",c:"CA",fl:"🇨🇦",best:"PR pathway, CS & Business",cost:"₹23–41L",tags:["pr"],g1:"#e0524d",g2:"#9c2f2b",img:"photo-1517935706615-2717063c2225"},
+  {n:"USA",c:"US",fl:"🇺🇸",best:"Top STEM, Research & MBA",cost:"₹30–79L",tags:["pr"],g1:"#2a4bf2",g2:"#16225a",img:"photo-1485738422979-f5c462d49f74"},
+  {n:"France",c:"FR",fl:"🇫🇷",best:"Business, Engineering & Arts",cost:"₹20–42L",tags:["europe"],g1:"#5b7fff",g2:"#283e9e",img:"photo-1502602898657-3e91760cbb34"},
+  {n:"Australia",c:"AU",fl:"🇦🇺",best:"Engineering, Nursing & IT",cost:"₹24–41L",tags:["pr"],g1:"#16a085",g2:"#0d6b58",img:"photo-1523482580672-f109ba8cb9be"},
+  {n:"Ireland",c:"IE",fl:"🇮🇪",best:"Tech, Pharma & Business (EU)",cost:"₹20–42L",tags:["europe","pr"],g1:"#27ae60",g2:"#176a3a",img:"photo-1549918864-48ac978761a4"},
+  {n:"Netherlands",c:"NL",fl:"🇳🇱",best:"Engineering & Data Science",cost:"₹16–34L",tags:["europe"],g1:"#ff7a1a",g2:"#c4490a",img:"photo-1576924542622-772281b13aa8"},
+  {n:"Spain",c:"ES",fl:"🇪🇸",best:"Business, Tourism & Architecture",cost:"₹13–24L",tags:["europe","cheap"],g1:"#e67e22",g2:"#a85515",img:"photo-1539037116277-4db20889f2d4"},
+  {n:"Finland",c:"FI",fl:"🇫🇮",best:"CS, AI & Design (Aalto)",cost:"₹13–28L",tags:["europe"],g1:"#3498db",g2:"#1f6391",img:"photo-1559070169-a3077159ee16"},
+  {n:"New Zealand",c:"NZ",fl:"🇳🇿",best:"Agriculture, Vet & Engineering",cost:"₹14–24L",tags:["pr"],g1:"#1abc9c",g2:"#107360",img:"photo-1507097634215-e2d2d929c40a"},
+  {n:"Georgia",c:"GE",fl:"🇬🇪",best:"MBBS — WHO / NMC recognised",cost:"₹6–13L",tags:["cheap","mbbs"],g1:"#9b59b6",g2:"#5e3470",img:"photo-1565008576549-57569a49371d"},
+  {n:"Malta",c:"MT",fl:"🇲🇹",best:"English study, iGaming & Business",cost:"₹13–25L",tags:["europe"],g1:"#e74c3c",g2:"#992d22",img:"photo-1602464180654-2e63f5a0e8a7"},
+  {n:"Kazakhstan",c:"KZ",fl:"🇰🇿",best:"MBBS — cheapest NMC option",cost:"₹5–10L",tags:["cheap","mbbs"],g1:"#16a4c0",g2:"#0c6378",img:"photo-1558981403-c5f9899a28bc"},
+  {n:"Poland",c:"PL",fl:"🇵🇱",best:"MBBS/MD & Engineering (EU)",cost:"₹12–22L",tags:["europe","cheap","mbbs"],g1:"#c0392b",g2:"#7a241b",img:"photo-1607427293702-036707fbc8be"},
+  {n:"Belgium",c:"BE",fl:"🇧🇪",best:"EU Studies & Engineering (KU Leuven)",cost:"₹18–36L",tags:["europe"],g1:"#f1c40f",g2:"#9e810a",img:"photo-1559113202-c916b8e44373"},
+  {n:"Dubai / UAE",c:"AE",fl:"🇦🇪",best:"Business, Finance & tax-free career",cost:"₹19–38L",tags:[],g1:"#d4942a",g2:"#8a5e15",img:"photo-1512453979798-5ea266f8880c"}
+];
+const IMG_BASE="https://images.unsplash.com/";
+const grid=document.getElementById("destGrid");
+function render(filter){
+  grid.innerHTML="";
+  COUNTRIES.filter(c=>filter==="all"||c.tags.includes(filter)).forEach((c,i)=>{
+    const el=document.createElement("a");
+    el.className="dest reveal";
+    el.href="countries/"+c.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,'-')+".html";
+    el.dataset.d=String((i%4));
+    el.style.setProperty("--g1",c.g1);el.style.setProperty("--g2",c.g2);
+    el.innerHTML=`
+      <div class="ph">
+        <span class="flag">${c.fl}</span>
+        <span class="code mono">${c.c}</span>
+        <span class="grad"></span>
+        <img src="${IMG_BASE}${c.img}?auto=format&fit=crop&w=700&q=65" alt="${c.n}" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="body">
+        <div class="name">${c.n}</div>
+        <div class="best">${c.best}</div>
+        <div class="meta">
+          <span class="cost">${c.cost}<small>per year, all-in</small></span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+  observeReveals();
+}
+/* filters */
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");render(b.dataset.f);
+});
+
+/* ---------- reveal on scroll ---------- */
+let io;
+function observeReveals(){
+  if(!io){
+    io=new IntersectionObserver((ents)=>{
+      ents.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+    },{threshold:.14,rootMargin:"0px 0px -8% 0px"});
+  }
+  document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
+}
+
+/* ---------- count up ---------- */
+function fmt(n){return n>=1000?Math.round(n).toLocaleString("en-US"):Math.round(n);}
+function countUp(el){
+  const to=+el.dataset.to, suffix=el.querySelector(".u"); const dur=1400; const t0=performance.now();
+  function tick(t){
+    const p=Math.min((t-t0)/dur,1); const e=1-Math.pow(1-p,3);
+    el.childNodes[0].nodeValue=fmt(to*e)+(to>=1000?"+":"");
+    if(p<1)requestAnimationFrame(tick); else el.childNodes[0].nodeValue=fmt(to)+(to>=1000?"+":"");
+  }
+  requestAnimationFrame(tick);
+}
+const statIO=new IntersectionObserver((ents)=>{
+  ents.forEach(en=>{if(en.isIntersecting){countUp(en.target);statIO.unobserve(en.target);}});
+},{threshold:.6});
+document.querySelectorAll(".num[data-to]").forEach(el=>{
+  // ensure first text node exists before the unit span
+  el.insertBefore(document.createTextNode("0"),el.firstChild);
+  statIO.observe(el);
+});
+
+/* ---------- barcode ---------- */
+(function(){const bc=document.querySelector(".barcode");if(!bc)return;let s="";for(let i=0;i<34;i++){s+=`<i style="width:${Math.random()>.5?3:1.5}px;opacity:${Math.random()>.3?1:.4}"></i>`;}bc.innerHTML=s;})();
+
+/* ---------- navbar scroll + flight path progress ---------- */
+const nav=document.getElementById("nav");
+const flowProg=document.getElementById("flowProg");
+const steps=[...document.querySelectorAll(".step")];
+const flowSec=document.querySelector(".flow");
+function onScroll(){
+  nav.classList.toggle("scrolled",window.scrollY>20);
+  if(flowSec){
+    const r=flowSec.getBoundingClientRect();const vh=window.innerHeight;
+    const total=r.height+vh*.4;
+    const passed=Math.min(Math.max(vh*.6-r.top,0),total);
+    const p=passed/total;
+    if(flowProg){const len=1000;flowProg.style.strokeDasharray=`${p*len} ${len}`;flowProg.style.strokeDashoffset="0";}
+    steps.forEach((st,i)=>{st.classList.toggle("lit", st.getBoundingClientRect().top < vh*.62);});
+  }
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+
+/* ---------- mobile menu (simple anchor jump) ---------- */
+document.getElementById("burger").addEventListener("click",()=>{
+  document.getElementById("destinations").scrollIntoView({behavior:"smooth"});
+});
+
+/* init */
+render("all");
+observeReveals();
+onScroll();
+</script>
+</body>
+</html>

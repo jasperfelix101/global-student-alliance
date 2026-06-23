@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship Finder — Study Abroad Tool | GSA</title>
+<meta name="description" content="Find study-abroad scholarships you're actually eligible for. Filter by destination, study level, funding and your profile. A free tool from Global Student Alliance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.finder{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm);position:sticky;top:96px}
+.qgroup{margin-bottom:22px}
+.qgroup:last-child{margin-bottom:0}
+.qgroup h4{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink-soft);cursor:pointer;transition:.2s var(--ease);user-select:none}
+.fchip:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.fchip.sel{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.fchip.sel.alt{background:var(--saffron);border-color:var(--saffron);color:#13110a}
+.reset{margin-top:6px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);background:none;border:0;cursor:pointer;padding:4px 0}
+.results-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.results-head h3{font-size:22px;font-weight:600}
+.results-head .count{font-family:'Space Mono',monospace;font-size:12px;color:var(--ink-faint);letter-spacing:.04em}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scard{position:relative;background:var(--card);border:1.5px dashed var(--line-strong);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);transition:.3s var(--ease);overflow:hidden}
+.scard::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:9px;pointer-events:none;opacity:.45}
+.scard:hover{border-color:var(--saffron);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.scard .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.scard .seal{width:42px;height:42px;border-radius:50%;border:2px solid var(--cobalt);color:var(--cobalt);display:grid;place-items:center;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;flex:none}
+.scard h4{font-size:17px;font-weight:600;line-height:1.15}
+.scard .where{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-top:3px}
+.cover{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.cover.full{background:#dff5ec;color:#0a7a59}.cover.partial{background:var(--cobalt-tint);color:var(--cobalt-deep)}.cover.stipend{background:var(--saffron-soft);color:#b4490a}
+.scard .amt{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-bottom:10px}.scard .amt b{color:var(--ink)}
+.scard .why{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.why .w{font-size:10.5px;font-weight:700;background:#eaf7f1;color:#0a7a59;padding:3px 8px;border-radius:6px}
+.scard .dl{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--ink-faint);margin-top:8px}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--ink-soft)}
+.empty .big{font-size:40px;margin-bottom:10px}
+@media(max-width:920px){.finder{grid-template-columns:1fr}.panel{position:static}.sgrid{grid-template-columns:1fr}}
+</style>
+<link rel="icon" href="../assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"></head><body>
+
+<header class="nav solid" id="nav"><div class="wrap nav-in">
+<a href="../index.html" class="logo"><span class="mark"><img src="../assets/gsa-mark.png" alt="Global Student Alliance"></span><span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span></a>
+<nav class="nav-links"><a href="../countries/index.html">Destinations</a><a href="../index.html#scholarships">Scholarships</a><a href="../index.html#process">How it works</a><a href="../index.html#tools">Tools</a><a href="../resources/index.html">Resources</a><a href="../blog/index.html">Guides</a></nav>
+<div class="nav-cta"><a href="../countries/index.html" class="btn btn-ghost">Explore 18 countries</a><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener" class="btn btn-primary">Book free counselling <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div></div></header>
+
+<section class="phero"><div class="wrap">
+<div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html#tools">Tools</a><span class="sep">›</span><span>Scholarship finder</span></div>
+<div class="shead reveal" style="max-width:760px"><span class="eyebrow">Free tool</span>
+<h1 style="font-size:clamp(32px,5vw,52px);font-weight:600;margin:14px 0">Find the funding<br>you can actually win.</h1>
+<p class="lead">Tell us where you want to study and a little about yourself. We'll match you to the scholarships that fit your profile — ranked by how realistic they are.</p></div>
+</div></section>
+
+<section class="section tight" style="padding-top:8px"><div class="wrap">
+<div class="finder">
+  <div class="panel reveal">
+    <div class="qgroup"><h4>Where do you want to study?</h4><div class="fchips" id="q-dest"></div></div>
+    <div class="qgroup"><h4>Study level</h4><div class="fchips" id="q-level"></div></div>
+    <div class="qgroup"><h4>Funding you need</h4><div class="fchips" id="q-fund"></div></div>
+    <div class="qgroup"><h4>About you (optional)</h4><div class="fchips" id="q-prof"></div></div>
+    <button class="reset" id="reset">↺ Reset all</button>
+  </div>
+  <div class="reveal" data-d="1">
+    <div class="results-head"><h3 id="rtitle">Your matches</h3><span class="count" id="rcount"></span></div>
+    <div class="sgrid" id="results"></div>
+  </div>
+</div>
+</div></section>
+
+<section class="section tight"><div class="wrap reveal"><div class="cta"><div class="cta-in">
+<div><h2>Found one that fits?</h2><p>We've helped hundreds of Indian students win fully-funded awards. We'll help you target the right ones and build an application that stands out.</p></div>
+<div class="acts"><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener" class="btn btn-primary">Book free counselling <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="../blog/top-10-scholarships-2025.html" class="btn btn-ghost">Read the scholarships guide</a><span class="micro">No cost · no obligation</span></div>
+</div></div></div></section>
+
+<footer class="footer"><div class="wrap"><div class="foot-top">
+<div><a href="../index.html" class="logo"><span class="mark"><img src="../assets/gsa-mark.png" alt="Global Student Alliance"></span><span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span></a>
+<p class="bio">We help Indian students reach the world's best universities — with scholarships, visas, and a real human guiding every gate. Free counselling, always.</p></div>
+<div><h5>Explore</h5><ul><li><a href="../countries/index.html">Destinations</a></li><li><a href="../index.html#scholarships">Scholarships</a></li><li><a href="../index.html#process">How it works</a></li><li><a href="../resources/index.html">Resources</a></li><li><a href="../blog/index.html">Guides</a></li></ul></div>
+<div><h5>Tools</h5><ul><li><a href="compare.html">Compare countries</a></li><li><a href="scholarships.html">Scholarship finder</a></li><li><a href="ielts.html">IELTS calculator</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Free counselling</a></li></ul></div>
+<div><h5>Company</h5><ul><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">About us</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Partner universities</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Contact</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Careers</a></li></ul></div>
+</div><div class="foot-bot"><span>© 2025 Global Student Alliance. All rights reserved.</span><span class="mono">DEL → WORLD · GSA · BOARDING NOW</span></div></div></footer>
+
+<script>
+const SCH = [
+ {n:"Chevening",ct:"United Kingdom",cd:"UK",cover:"full",amt:"<b>Full</b> — tuition, living stipend, flights",dl:"November",dests:["uk"],lvl:["masters"],prof:["work2","leadership"],full:true},
+ {n:"Commonwealth Scholarship",ct:"United Kingdom",cd:"UK",cover:"full",amt:"<b>Full</b> — tuition, living, flights, thesis grant",dl:"December",dests:["uk"],lvl:["masters","phd"],prof:["academics","development"],full:true},
+ {n:"Gates Cambridge",ct:"Cambridge, UK",cd:"UK",cover:"full",amt:"<b>Full</b> tuition + £18,500/yr + flights",dl:"Oct / Dec",dests:["uk"],lvl:["masters","phd"],prof:["academics","leadership"],full:true},
+ {n:"Felix Scholarship",ct:"Oxford / SOAS, UK",cd:"UK",cover:"full",amt:"<b>Full</b> funding for Indian nationals",dl:"January",dests:["uk"],lvl:["masters","phd"],prof:["academics","need"],full:true},
+ {n:"GREAT Scholarship",ct:"United Kingdom",cd:"UK",cover:"partial",amt:"<b>£10,000</b> minimum, specific universities",dl:"Mar – May",dests:["uk"],lvl:["masters"],prof:[],full:false},
+ {n:"DAAD Scholarship",ct:"Germany",cd:"DE",cover:"stipend",amt:"<b>€850–1,200/mo</b> + tuition + insurance",dl:"Oct – Nov",dests:["germany"],lvl:["masters","phd"],prof:["academics"],full:true},
+ {n:"Deutschlandstipendium",ct:"Germany",cd:"DE",cover:"partial",amt:"<b>€300/mo</b>, awarded by each university",dl:"Varies",dests:["germany"],lvl:["ug","masters"],prof:["academics"],full:false},
+ {n:"DSU Scholarship",ct:"Italy (regional)",cd:"IT",cover:"full",amt:"<b>Full tuition</b> + up to €7,200/yr stipend",dl:"Aug – Oct",dests:["italy"],lvl:["ug","masters","phd"],prof:["need"],full:true},
+ {n:"Bocconi Financial Aid",ct:"Italy",cd:"IT",cover:"partial",amt:"Up to <b>€29,000/yr</b>, need-based",dl:"March",dests:["italy"],lvl:["masters"],prof:["need"],full:false},
+ {n:"Eiffel Excellence",ct:"France",cd:"FR",cover:"stipend",amt:"<b>€1,181–1,400/mo</b>, nominated by institution",dl:"January",dests:["france"],lvl:["masters","phd"],prof:["academics"],full:true},
+ {n:"Erasmus Mundus Joint Masters",ct:"Europe (2–3 countries)",cd:"EU",cover:"full",amt:"Up to <b>€75,600</b> — tuition, living, travel",dl:"Oct – Jan",dests:["europe","italy","france","netherlands","belgium","spain","finland"],lvl:["masters"],prof:["academics"],full:true},
+ {n:"Fulbright-Nehru",ct:"USA",cd:"US",cover:"full",amt:"<b>Full</b> — tuition, ~$2,000/mo, flights",dl:"July",dests:["usa"],lvl:["masters","phd"],prof:["leadership","development"],full:true},
+ {n:"Stanford Knight-Hennessy",ct:"Stanford, USA",cd:"US",cover:"full",amt:"<b>Full</b> — tuition + stipend",dl:"October",dests:["usa"],lvl:["masters","phd"],prof:["academics","leadership"],full:true},
+ {n:"AAUW International Fellowship",ct:"USA",cd:"US",cover:"partial",amt:"<b>$18,000 – $30,000</b>, for women",dl:"November",dests:["usa"],lvl:["masters","phd"],prof:["woman"],full:false},
+ {n:"Inlaks Shivdasani",ct:"USA / UK / Europe",cd:"IN",cover:"full",amt:"Up to <b>$100,000</b>, Indians under 30",dl:"April",dests:["usa","uk","europe"],lvl:["masters"],prof:["academics","under30"],full:true},
+ {n:"Australia Awards",ct:"Australia",cd:"AU",cover:"full",amt:"<b>Full</b> tuition + AUD 30k+ + flights",dl:"Apr – Jun",dests:["australia"],lvl:["masters"],prof:["development","leadership"],full:true},
+ {n:"Vanier Canada Graduate",ct:"Canada",cd:"CA",cover:"full",amt:"<b>CAD $50,000/yr</b> for 3 years",dl:"November",dests:["canada"],lvl:["phd"],prof:["academics","leadership"],full:true},
+ {n:"Government of Ireland Award",ct:"Ireland",cd:"IE",cover:"partial",amt:"<b>€10,000</b> per scholar",dl:"March",dests:["ireland"],lvl:["masters","phd"],prof:["academics"],full:false},
+ {n:"Holland Scholarship",ct:"Netherlands",cd:"NL",cover:"partial",amt:"<b>€5,000</b> one-time grant",dl:"February",dests:["netherlands"],lvl:["ug","masters"],prof:["academics"],full:false},
+ {n:"VLIR-UOS Scholarship",ct:"Belgium",cd:"BE",cover:"full",amt:"<b>Full</b> — tuition, living, flights",dl:"February",dests:["belgium"],lvl:["masters"],prof:["development"],full:true},
+ {n:"Spanish Govt (MAEC-AECID)",ct:"Spain",cd:"ES",cover:"stipend",amt:"<b>€1,000/mo</b> + tuition",dl:"March",dests:["spain"],lvl:["masters","phd"],prof:[],full:true},
+ {n:"Aalto / Helsinki Tuition Waiver",ct:"Finland",cd:"FI",cover:"partial",amt:"<b>50–100%</b> tuition waiver, merit",dl:"January",dests:["finland"],lvl:["masters"],prof:["academics"],full:false},
+ {n:"NZ Excellence Awards",ct:"New Zealand",cd:"NZ",cover:"partial",amt:"<b>NZD $10,000</b>, incl. India",dl:"Mar / Sep",dests:["nz"],lvl:["masters"],prof:["academics"],full:false},
+];
+const DESTS=[["uk","UK"],["germany","Germany"],["italy","Italy"],["france","France"],["usa","USA"],["canada","Canada"],["australia","Australia"],["ireland","Ireland"],["netherlands","Netherlands"],["belgium","Belgium"],["spain","Spain"],["finland","Finland"],["nz","New Zealand"],["europe","Europe-wide"]];
+const LEVELS=[["any","Any"],["ug","Bachelor's"],["masters","Master's"],["phd","PhD"],["mbbs","MBBS"]];
+const FUND=[["any","Any amount"],["full","Full funding only"]];
+const PROF=[["work2","2+ yrs work experience"],["academics","Strong academics"],["need","Financial need"],["woman","Woman"],["development","Development / social field"],["under30","Under 30"],["leadership","Leadership track record"]];
+const PLABEL=Object.fromEntries(PROF);
+
+const state={dest:new Set(),level:"any",fund:"any",prof:new Set()};
+
+function chipify(id,items,type){
+  const wrap=document.getElementById(id);
+  wrap.innerHTML=items.map(([v,l])=>`<span class="fchip${type==='prof'?' p':''}" data-v="${v}">${l}</span>`).join('');
+  wrap.querySelectorAll('.fchip').forEach(ch=>{
+    ch.onclick=()=>{
+      const v=ch.dataset.v;
+      if(type==='dest'){ ch.classList.toggle('sel'); state.dest.has(v)?state.dest.delete(v):state.dest.add(v); }
+      else if(type==='prof'){ ch.classList.toggle('sel');ch.classList.toggle('alt'); state.prof.has(v)?state.prof.delete(v):state.prof.add(v); }
+      else { wrap.querySelectorAll('.fchip').forEach(x=>x.classList.remove('sel')); ch.classList.add('sel'); state[type==='level'?'level':'fund']=v; }
+      render();
+    };
+  });
+}
+chipify('q-dest',DESTS,'dest');
+chipify('q-level',LEVELS,'level');
+chipify('q-fund',FUND,'fund');
+chipify('q-prof',PROF,'prof');
+// set defaults visually
+document.querySelector('#q-level .fchip[data-v="any"]').classList.add('sel');
+document.querySelector('#q-fund .fchip[data-v="any"]').classList.add('sel');
+
+function score(s){
+  // filters
+  if(state.dest.size && !s.dests.some(d=>state.dest.has(d))) return null;
+  if(state.level!=='any' && !s.lvl.includes(state.level)) return null;
+  if(state.fund==='full' && !s.full) return null;
+  let sc=2, reasons=[];
+  if(state.dest.size && s.dests.some(d=>state.dest.has(d))) sc+=3;
+  if(state.level!=='any') sc+=2;
+  if(s.full) sc+=1;
+  state.prof.forEach(p=>{ if(s.prof.includes(p)){ sc+=2; reasons.push(PLABEL[p]); } });
+  return {s,sc,reasons};
+}
+function render(){
+  let list=SCH.map(score).filter(Boolean).sort((a,b)=>b.sc-a.sc);
+  const res=document.getElementById('results');
+  document.getElementById('rcount').textContent=list.length?`${list.length} match${list.length>1?'es':''}`:'';
+  if(!list.length){ res.innerHTML=`<div class="empty"><div class="big">🔍</div><b>No exact matches.</b><br>Try removing a filter — for example, switch funding to “Any amount” or add more destinations.</div>`; return; }
+  res.innerHTML=list.map(({s,reasons})=>`
+    <div class="scard">
+      <span class="cover ${s.cover}">${s.cover==='full'?'Fully funded':s.cover==='stipend'?'Stipend + tuition':'Partial'}</span>
+      <div class="top"><span class="seal">${s.cd}</span><div><h4>${s.n}</h4><div class="where">${s.ct}</div></div></div>
+      <div class="amt">${s.amt}</div>
+      <div class="dl">Deadline · ${s.dl}</div>
+      ${reasons.length?`<div class="why">${reasons.map(r=>`<span class="w">✓ ${r}</span>`).join('')}</div>`:''}
+    </div>`).join('');
+}
+document.getElementById('reset').onclick=()=>{
+  state.dest.clear();state.prof.clear();state.level='any';state.fund='any';
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('sel','alt'));
+  document.querySelector('#q-level .fchip[data-v="any"]').classList.add('sel');
+  document.querySelector('#q-fund .fchip[data-v="any"]').classList.add('sel');
+  render();
+};
+render();
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('burger').onclick=()=>location.href='../countries/index.html';
+</script>
+</body></html>

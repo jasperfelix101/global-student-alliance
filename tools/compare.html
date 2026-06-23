@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Countries — Study Abroad Tool | GSA</title>
+<meta name="description" content="Compare study-abroad destinations side by side — cost, tuition, work rights, PR pathway and more. A free tool from Global Student Alliance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:8px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm);position:relative}
+.slot label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:10px}
+.slot select{width:100%;border:0;background:transparent;font-family:'Plus Jakarta Sans';font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;appearance:none;padding-right:24px}
+.slot::after{content:"▾";position:absolute;right:20px;bottom:18px;color:var(--cobalt);pointer-events:none;font-size:13px}
+.cmp{margin-top:30px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);background:var(--card)}
+.cmp-scroll{overflow-x:auto}
+table.cmp-tbl{width:100%;border-collapse:collapse;min-width:680px}
+table.cmp-tbl th,table.cmp-tbl td{text-align:left;padding:16px 20px;border-top:1px solid var(--line);vertical-align:top;font-size:14.5px;color:var(--ink-soft)}
+table.cmp-tbl thead th{border-top:0;background:linear-gradient(180deg,#fbfcff,#f3f6ff);vertical-align:bottom}
+table.cmp-tbl .rowlab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);width:160px;background:#fbfcfe;white-space:nowrap}
+table.cmp-tbl tbody tr:hover td{background:#fbfcff}
+table.cmp-tbl tbody tr:hover .rowlab{background:#f4f7ff}
+.chead{display:flex;flex-direction:column;gap:8px}
+.chead .fl{font-size:34px;line-height:1}
+.chead .nm{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--ink)}
+.chead .cd{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.cval b{color:var(--ink);font-weight:700}
+.bestpill{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--saffron-soft);color:#b4490a;margin-top:6px}
+.cval a{color:var(--cobalt);font-weight:700}
+@media(max-width:760px){.toolbar{grid-template-columns:1fr}}
+</style>
+<link rel="icon" href="../assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"></head><body>
+
+<header class="nav solid" id="nav"><div class="wrap nav-in">
+<a href="../index.html" class="logo"><span class="mark"><img src="../assets/gsa-mark.png" alt="Global Student Alliance"></span><span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span></a>
+<nav class="nav-links"><a href="../countries/index.html">Destinations</a><a href="../index.html#scholarships">Scholarships</a><a href="../index.html#process">How it works</a><a href="../index.html#tools">Tools</a><a href="../resources/index.html">Resources</a><a href="../blog/index.html">Guides</a></nav>
+<div class="nav-cta"><a href="../countries/index.html" class="btn btn-ghost">Explore 18 countries</a><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener" class="btn btn-primary">Book free counselling <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div></div></header>
+
+<section class="phero"><div class="wrap">
+<div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html#tools">Tools</a><span class="sep">›</span><span>Compare countries</span></div>
+<div class="shead reveal" style="max-width:760px"><span class="eyebrow">Free tool</span>
+<h1 style="font-size:clamp(32px,5vw,52px);font-weight:600;margin:14px 0">Compare destinations,<br>side by side.</h1>
+<p class="lead">Put two or three countries head-to-head on the things that actually decide it — cost, work rights and the PR pathway. Pick below and the table updates instantly.</p></div>
+</div></section>
+
+<section class="section tight" style="padding-top:8px"><div class="wrap">
+<div class="toolbar reveal">
+<div class="slot"><label>Country A</label><select id="s0"></select></div>
+<div class="slot"><label>Country B</label><select id="s1"></select></div>
+<div class="slot"><label>Country C (optional)</label><select id="s2"></select></div>
+</div>
+<div class="cmp reveal" data-d="1"><div class="cmp-scroll"><table class="cmp-tbl" id="cmp"></table></div></div>
+<p style="font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-faint);margin-top:16px;letter-spacing:.04em">Figures are indicative 2024–25 ranges for Indian students · click a country name to open its full guide</p>
+</div></section>
+
+<section class="section tight"><div class="wrap reveal"><div class="cta"><div class="cta-in">
+<div><h2>Not sure which one fits you?</h2><p>Our counsellors have helped 15,000+ students make exactly this decision. One free 30-minute call and you'll have a shortlist.</p></div>
+<div class="acts"><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener" class="btn btn-primary">Book free counselling <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="../countries/index.html" class="btn btn-ghost">Browse all 18 countries</a><span class="micro">No cost · no obligation</span></div>
+</div></div></div></section>
+
+<footer class="footer"><div class="wrap"><div class="foot-top">
+<div><a href="../index.html" class="logo"><span class="mark"><img src="../assets/gsa-mark.png" alt="Global Student Alliance"></span><span class="txt"><span>Global Student Alliance</span><small>Your world begins here</small></span></a>
+<p class="bio">We help Indian students reach the world's best universities — with scholarships, visas, and a real human guiding every gate. Free counselling, always.</p></div>
+<div><h5>Explore</h5><ul><li><a href="../countries/index.html">Destinations</a></li><li><a href="../index.html#scholarships">Scholarships</a></li><li><a href="../index.html#process">How it works</a></li><li><a href="../resources/index.html">Resources</a></li><li><a href="../blog/index.html">Guides</a></li></ul></div>
+<div><h5>Tools</h5><ul><li><a href="compare.html">Compare countries</a></li><li><a href="scholarships.html">Scholarship finder</a></li><li><a href="ielts.html">IELTS calculator</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Free counselling</a></li></ul></div>
+<div><h5>Company</h5><ul><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">About us</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Partner universities</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Contact</a></li><li><a href="https://calendly.com/globalstudentalliance/30min" target="_blank" rel="noopener">Careers</a></li></ul></div>
+</div><div class="foot-bot"><span>© 2025 Global Student Alliance. All rights reserved.</span><span class="mono">DEL → WORLD · GSA · BOARDING NOW</span></div></div></footer>
+
+<script src="../assets/data.js"></script>
+<script>
+const C = window.GSA_COUNTRIES;
+const sels = [document.getElementById('s0'),document.getElementById('s1'),document.getElementById('s2')];
+const defaults = ['germany','canada','italy'];
+sels.forEach((sel,i)=>{
+  let html = (i===2?'<option value="">— none —</option>':'');
+  html += C.map(c=>`<option value="${c.slug}">${c.flag}  ${c.name}</option>`).join('');
+  sel.innerHTML = html;
+  sel.value = defaults[i] || '';
+  sel.addEventListener('change',render);
+});
+function lowNum(s){const m=String(s).match(/([\d.]+)/);return m?parseFloat(m[1]):Infinity;}
+const ROWS = [
+  ['Best for', c=>c.bestFor],
+  ['All-in cost / yr', c=>`<b>${c.costINR}</b>`, 'cost'],
+  ['Tuition (PG)', c=>c.tuition],
+  ['Living / month', c=>`${c.livingTotal}<br><span style="color:var(--ink-faint);font-size:12.5px">${c.livingINR}</span>`],
+  ['IELTS', c=>c.ielts],
+  ['Post-study work', c=>c.post],
+  ['Part-time work', c=>c.part],
+  ['PR outlook', c=>c.pr],
+  ['Top university', c=>c.topUni],
+  ['Popular courses', c=>c.courses],
+  ['Full guide', c=>`<a href="../countries/${c.slug}.html">Open ${c.name} →</a>`],
+];
+function render(){
+  const picked = sels.map(s=>s.value).filter(Boolean).map(slug=>C.find(c=>c.slug===slug));
+  const t = document.getElementById('cmp');
+  // header
+  let head = '<thead><tr><th class="rowlab"></th>';
+  picked.forEach(c=>{head+=`<th><div class="chead"><span class="fl">${c.flag}</span><span class="nm">${c.name}</span><span class="cd">${c.code} · ${c.costINR}/yr</span></div></th>`;});
+  head += '</tr></thead>';
+  // cheapest
+  const cheapest = picked.reduce((a,c)=>lowNum(c.costINR)<lowNum(a.costINR)?c:a, picked[0]);
+  let body = '<tbody>';
+  ROWS.forEach(([lab,fn,flag])=>{
+    body += `<tr><td class="rowlab">${lab}</td>`;
+    picked.forEach(c=>{
+      let extra = (flag==='cost' && c===cheapest && picked.length>1) ? '<br><span class="bestpill">★ Best value</span>' : '';
+      body += `<td class="cval">${fn(c)}${extra}</td>`;
+    });
+    body += '</tr>';
+  });
+  body += '</tbody>';
+  t.innerHTML = head+body;
+}
+render();
+// reveal + nav
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('burger').onclick=()=>location.href='../countries/index.html';
+</script>
+</body></html>
